@@ -1,0 +1,175 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_C",
+    "parsedQuery": {
+      "$and": [
+        {
+          "brand": {
+            "$eq": "B03"
+          }
+        },
+        {
+          "category": {
+            "$eq": "C00"
+          }
+        },
+        {
+          "price": {
+            "$lt": 10000
+          }
+        },
+        {
+          "price": {
+            "$gte": 5000
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "E2A7D4E3",
+    "planCacheShapeHash": "E2A7D4E3",
+    "planCacheKey": "3A9CA90E",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 344,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nss": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_C",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_C",
+        "keyPattern": {
+          "category": 1,
+          "brand": 1,
+          "price": 1
+        },
+        "indexName": "category_1_brand_1_price_1",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "category": [],
+          "brand": [],
+          "price": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "category": [
+            "[\"C00\", \"C00\"]"
+          ],
+          "brand": [
+            "[\"B03\", \"B03\"]"
+          ],
+          "price": [
+            "[5000, 10000)"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1007,
+    "executionTimeMillis": 5,
+    "executionTimeMicros": 5267,
+    "totalKeysExamined": 1007,
+    "totalDocsExamined": 1007,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nReturned": 1007,
+      "executionTimeMillisEstimate": 0,
+      "works": 1008,
+      "advanced": 1007,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "nss": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_C",
+      "docsExamined": 1007,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 1007,
+        "executionTimeMillisEstimate": 0,
+        "works": 1008,
+        "advanced": 1007,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "nss": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_C",
+        "keyPattern": {
+          "category": 1,
+          "brand": 1,
+          "price": 1
+        },
+        "indexName": "category_1_brand_1_price_1",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "category": [],
+          "brand": [],
+          "price": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "category": [
+            "[\"C00\", \"C00\"]"
+          ],
+          "brand": [
+            "[\"B03\", \"B03\"]"
+          ],
+          "price": [
+            "[5000, 10000)"
+          ]
+        },
+        "keysExamined": 1007,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 0
+      }
+    }
+  },
+  "queryShapeHash": "D6AFF928B4BF181B86EA95FD68AD4CB5F5E9CDBC928EB2302E1B82B3ADA8741F",
+  "command": {
+    "find": "products_C",
+    "filter": {
+      "category": "C00",
+      "brand": "B03",
+      "price": {
+        "$gte": 5000,
+        "$lt": 10000
+      }
+    },
+    "$db": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6"
+  },
+  "serverInfo": {
+    "host": "MLaptop",
+    "port": 27017,
+    "version": "9.0.8",
+    "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

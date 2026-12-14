@@ -1,0 +1,149 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_A",
+    "parsedQuery": {
+      "$and": [
+        {
+          "brand": {
+            "$eq": "B03"
+          }
+        },
+        {
+          "category": {
+            "$eq": "C00"
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "6EBCDAB4",
+    "planCacheShapeHash": "6EBCDAB4",
+    "planCacheKey": "72604BA3",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 356,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "SORT",
+      "sortPattern": {
+        "price": 1
+      },
+      "memLimit": 104857600,
+      "type": "simple",
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "$and": [
+            {
+              "brand": {
+                "$eq": "B03"
+              }
+            },
+            {
+              "category": {
+                "$eq": "C00"
+              }
+            }
+          ]
+        },
+        "nss": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_A",
+        "direction": "forward"
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 19818,
+    "executionTimeMillis": 375,
+    "executionTimeMicros": 375507,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 500000,
+    "executionStages": {
+      "isCached": false,
+      "stage": "SORT",
+      "nReturned": 19818,
+      "executionTimeMillisEstimate": 327,
+      "works": 519820,
+      "advanced": 19818,
+      "needTime": 500001,
+      "needYield": 0,
+      "saveState": 21,
+      "restoreState": 21,
+      "isEOF": 1,
+      "sortPattern": {
+        "price": 1
+      },
+      "memLimit": 104857600,
+      "type": "simple",
+      "totalDataSizeSorted": 2001618,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledRecords": 0,
+      "spilledBytes": 0,
+      "spilledDataStorageSize": 0,
+      "peakTrackedMemBytes": 2001618,
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "$and": [
+            {
+              "brand": {
+                "$eq": "B03"
+              }
+            },
+            {
+              "category": {
+                "$eq": "C00"
+              }
+            }
+          ]
+        },
+        "nReturned": 19818,
+        "executionTimeMillisEstimate": 242,
+        "works": 500001,
+        "advanced": 19818,
+        "needTime": 480182,
+        "needYield": 0,
+        "saveState": 21,
+        "restoreState": 21,
+        "isEOF": 1,
+        "nss": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_A",
+        "direction": "forward",
+        "docsExamined": 500000,
+        "seeks": 0
+      }
+    }
+  },
+  "queryShapeHash": "0241F49815A0FA4503EFB46355F22B1AA0F79C9BB87DC300958D557036B4ECB9",
+  "peakTrackedMemBytes": 2001618,
+  "command": {
+    "find": "products_A",
+    "filter": {
+      "category": "C00",
+      "brand": "B03"
+    },
+    "sort": {
+      "price": 1
+    },
+    "$db": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6"
+  },
+  "serverInfo": {
+    "host": "MLaptop",
+    "port": 27017,
+    "version": "9.0.8",
+    "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

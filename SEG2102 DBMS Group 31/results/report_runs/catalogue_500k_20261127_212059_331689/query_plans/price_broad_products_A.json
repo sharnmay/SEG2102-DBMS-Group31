@@ -1,0 +1,147 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_A",
+    "parsedQuery": {
+      "$and": [
+        {
+          "brand": {
+            "$eq": "B03"
+          }
+        },
+        {
+          "category": {
+            "$eq": "C00"
+          }
+        },
+        {
+          "price": {
+            "$lt": 80000
+          }
+        },
+        {
+          "price": {
+            "$gte": 5000
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "E2A7D4E3",
+    "planCacheShapeHash": "E2A7D4E3",
+    "planCacheKey": "EABCDFA2",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 348,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "$and": [
+          {
+            "brand": {
+              "$eq": "B03"
+            }
+          },
+          {
+            "category": {
+              "$eq": "C00"
+            }
+          },
+          {
+            "price": {
+              "$lt": 80000
+            }
+          },
+          {
+            "price": {
+              "$gte": 5000
+            }
+          }
+        ]
+      },
+      "nss": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_A",
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 14940,
+    "executionTimeMillis": 300,
+    "executionTimeMicros": 300780,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 500000,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "$and": [
+          {
+            "brand": {
+              "$eq": "B03"
+            }
+          },
+          {
+            "category": {
+              "$eq": "C00"
+            }
+          },
+          {
+            "price": {
+              "$lt": 80000
+            }
+          },
+          {
+            "price": {
+              "$gte": 5000
+            }
+          }
+        ]
+      },
+      "nReturned": 14940,
+      "executionTimeMillisEstimate": 238,
+      "works": 500001,
+      "advanced": 14940,
+      "needTime": 485060,
+      "needYield": 0,
+      "saveState": 16,
+      "restoreState": 16,
+      "isEOF": 1,
+      "nss": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_A",
+      "direction": "forward",
+      "docsExamined": 500000,
+      "seeks": 0
+    }
+  },
+  "queryShapeHash": "3E0828FD040E4D25E65BCA8CEFC166837277D777BDB571840743AB91C8B2912C",
+  "command": {
+    "find": "products_A",
+    "filter": {
+      "category": "C00",
+      "brand": "B03",
+      "price": {
+        "$gte": 5000,
+        "$lt": 80000
+      }
+    },
+    "$db": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6"
+  },
+  "serverInfo": {
+    "host": "MLaptop",
+    "port": 27017,
+    "version": "9.0.8",
+    "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

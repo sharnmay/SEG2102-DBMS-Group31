@@ -1,0 +1,22 @@
+{
+  "products_A": {
+    "total_index_bytes": 5832704,
+    "index_bytes": {
+      "_id_": 5832704
+    }
+  },
+  "products_B": {
+    "total_index_bytes": 8511488,
+    "index_bytes": {
+      "_id_": 5832704,
+      "category_1": 2678784
+    }
+  },
+  "products_C": {
+    "total_index_bytes": 10969088,
+    "index_bytes": {
+      "_id_": 5832704,
+      "category_1_brand_1_price_1": 5136384
+    }
+  }
+}

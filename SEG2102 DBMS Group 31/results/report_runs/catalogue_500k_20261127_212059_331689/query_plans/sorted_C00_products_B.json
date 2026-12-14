@@ -1,0 +1,187 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_B",
+    "parsedQuery": {
+      "$and": [
+        {
+          "brand": {
+            "$eq": "B03"
+          }
+        },
+        {
+          "category": {
+            "$eq": "C00"
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "6EBCDAB4",
+    "planCacheShapeHash": "6EBCDAB4",
+    "planCacheKey": "C78E8ED9",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 443,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "SORT",
+      "sortPattern": {
+        "price": 1
+      },
+      "memLimit": 104857600,
+      "type": "simple",
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "brand": {
+            "$eq": "B03"
+          }
+        },
+        "nss": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_B",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nss": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_B",
+          "keyPattern": {
+            "category": 1
+          },
+          "indexName": "category_1",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "category": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "category": [
+              "[\"C00\", \"C00\"]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 19818,
+    "executionTimeMillis": 562,
+    "executionTimeMicros": 562821,
+    "totalKeysExamined": 199682,
+    "totalDocsExamined": 199682,
+    "executionStages": {
+      "isCached": false,
+      "stage": "SORT",
+      "nReturned": 19818,
+      "executionTimeMillisEstimate": 516,
+      "works": 219502,
+      "advanced": 19818,
+      "needTime": 199683,
+      "needYield": 0,
+      "saveState": 30,
+      "restoreState": 30,
+      "isEOF": 1,
+      "sortPattern": {
+        "price": 1
+      },
+      "memLimit": 104857600,
+      "type": "simple",
+      "totalDataSizeSorted": 2001618,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledRecords": 0,
+      "spilledBytes": 0,
+      "spilledDataStorageSize": 0,
+      "peakTrackedMemBytes": 2001618,
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "brand": {
+            "$eq": "B03"
+          }
+        },
+        "nReturned": 19818,
+        "executionTimeMillisEstimate": 486,
+        "works": 199683,
+        "advanced": 19818,
+        "needTime": 179864,
+        "needYield": 0,
+        "saveState": 30,
+        "restoreState": 30,
+        "isEOF": 1,
+        "nss": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_B",
+        "docsExamined": 199682,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 199682,
+          "executionTimeMillisEstimate": 181,
+          "works": 199683,
+          "advanced": 199682,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 30,
+          "restoreState": 30,
+          "isEOF": 1,
+          "nss": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6.products_B",
+          "keyPattern": {
+            "category": 1
+          },
+          "indexName": "category_1",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "category": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "category": [
+              "[\"C00\", \"C00\"]"
+            ]
+          },
+          "keysExamined": 199682,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0,
+          "peakTrackedMemBytes": 0
+        }
+      }
+    }
+  },
+  "queryShapeHash": "1AADAFF9CA36F366870B7E29A3D716C3725809D6062E736EC278EBEF514A2AD1",
+  "peakTrackedMemBytes": 2001618,
+  "command": {
+    "find": "products_B",
+    "filter": {
+      "category": "C00",
+      "brand": "B03"
+    },
+    "sort": {
+      "price": 1
+    },
+    "$db": "seg31_growth_e8c14f140b06403d9e9a6c6a028da9e6"
+  },
+  "serverInfo": {
+    "host": "MLaptop",
+    "port": 27017,
+    "version": "9.0.8",
+    "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

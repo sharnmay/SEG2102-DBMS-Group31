@@ -1,0 +1,86 @@
+[
+  {
+    "seconds_after_load": 0.04,
+    "collections": {
+      "products_A": {
+        "count": 500000,
+        "index_bytes": {
+          "_id_": 5816320
+        },
+        "total_index_bytes": 5816320
+      },
+      "products_B": {
+        "count": 500000,
+        "index_bytes": {
+          "_id_": 4108288,
+          "category_1": 2678784
+        },
+        "total_index_bytes": 6787072
+      },
+      "products_C": {
+        "count": 500000,
+        "index_bytes": {
+          "_id_": 2523136,
+          "category_1_brand_1_price_1": 5136384
+        },
+        "total_index_bytes": 7659520
+      }
+    }
+  },
+  {
+    "seconds_after_load": 60.01,
+    "collections": {
+      "products_A": {
+        "count": 500000,
+        "index_bytes": {
+          "_id_": 5832704
+        },
+        "total_index_bytes": 5832704
+      },
+      "products_B": {
+        "count": 500000,
+        "index_bytes": {
+          "_id_": 5832704,
+          "category_1": 2678784
+        },
+        "total_index_bytes": 8511488
+      },
+      "products_C": {
+        "count": 500000,
+        "index_bytes": {
+          "_id_": 5832704,
+          "category_1_brand_1_price_1": 5136384
+        },
+        "total_index_bytes": 10969088
+      }
+    }
+  },
+  {
+    "seconds_after_load": 120.01,
+    "collections": {
+      "products_A": {
+        "count": 500000,
+        "index_bytes": {
+          "_id_": 5832704
+        },
+        "total_index_bytes": 5832704
+      },
+      "products_B": {
+        "count": 500000,
+        "index_bytes": {
+          "_id_": 5832704,
+          "category_1": 2678784
+        },
+        "total_index_bytes": 8511488
+      },
+      "products_C": {
+        "count": 500000,
+        "index_bytes": {
+          "_id_": 5832704,
+          "category_1_brand_1_price_1": 5136384
+        },
+        "total_index_bytes": 10969088
+      }
+    }
+  }
+]

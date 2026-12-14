@@ -1,0 +1,14 @@
+actor,role,action,expected,actual,detail,result
+No login,none,Read products,refused,refused,code 13 Unauthorized,PASS
+Reader,read,Search one category,allowed,allowed,12 products returned,PASS
+Reader,read,Insert a product,refused,refused,code 13 Unauthorized,PASS
+Reader,read,Change a price,refused,refused,code 13 Unauthorized,PASS
+Reader,read,Delete a product,refused,refused,code 13 Unauthorized,PASS
+Writer,readWrite,Insert a valid product,allowed,allowed,stored,PASS
+Writer,readWrite,Raise a price by RM1,allowed,allowed,price 52489 -> 52589 sen,PASS
+Writer,readWrite,Insert a negative price,refused,refused,code 121 DocumentValidationFailure,PASS
+Writer,readWrite,Insert a price as text,refused,refused,code 121 DocumentValidationFailure,PASS
+Writer,readWrite,Set a price below zero,refused,refused,code 121 DocumentValidationFailure,PASS
+Writer,readWrite,Reuse an existing product ID,refused,refused,code 11000 DuplicateKey,PASS
+Writer,readWrite,Create a new user,refused,refused,code 13 Unauthorized,PASS
+Admin,root,Count invalid prices stored,0 invalid,0 invalid prices among 21 products,,PASS
